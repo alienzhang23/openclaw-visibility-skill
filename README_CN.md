@@ -131,6 +131,33 @@ VISIBILITY_SAFE_STATE_DIR=/custom/path
 - 凭证文件
 - 浏览器登录态数据
 
+## 实时播报层
+
+这版新增了一个**实时播报脚本**，用于把当前任务状态渲染成适合直接发到聊天里的文本。
+
+### 播报脚本
+
+```bash
+node skills/agent-work-visibility-safe/bin/visibility-broadcast.js task-001
+```
+
+或者通过 workspace 别名：
+
+```bash
+npm run visibility-broadcast -- task-001
+```
+
+### 推荐实时使用方式
+
+在真实任务里这样配合：
+
+1. 先 `create`
+2. 立刻 `visibility-broadcast`
+3. 每次 `update / tick / block / complete` 后，再调用一次 `visibility-broadcast`
+4. 把输出直接发回聊天
+
+这样用户看到的就是**任务进行中的实时状态**，而不是等任务全部跑完再统一回放。
+
 ## 设计原则
 
 一个“任务可视化工具”应该是**工具**，而不是偷偷改写整个系统行为的补丁。

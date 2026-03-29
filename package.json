@@ -4,7 +4,8 @@
   "description": "Safe local-only task visibility helper for OpenClaw",
   "main": "lib/state.js",
   "bin": {
-    "visibility-safe": "./bin/visibility-safe.js"
+    "visibility-safe": "./bin/visibility-safe.js",
+    "visibility-broadcast": "./bin/visibility-broadcast.js"
   },
   "license": "MIT",
   "private": true,

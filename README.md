@@ -126,6 +126,33 @@ It does **not** use:
 - credential files
 - browser session data
 
+## Real-time broadcast layer
+
+This version also includes a small **broadcast renderer** for chat-friendly status updates.
+
+### Broadcast script
+
+```bash
+node skills/agent-work-visibility-safe/bin/visibility-broadcast.js task-001
+```
+
+Or via the workspace alias:
+
+```bash
+npm run visibility-broadcast -- task-001
+```
+
+### Recommended real-time pattern
+
+For real tasks:
+
+1. `create`
+2. immediately run `visibility-broadcast`
+3. after each `update / tick / block / complete`, run `visibility-broadcast` again
+4. send that rendered output back into chat
+
+That way the user sees **live progress updates**, not just an end-of-task replay.
+
 ## Design philosophy
 
 A visibility tool should be a **tool**, not a stealth system rewrite.
